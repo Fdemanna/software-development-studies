@@ -1,0 +1,77 @@
+@startuml Bank
+
+skinparam classAttributeIconSize 0
+
+title Class diagram for a banking system
+
+
+class Bank {
+    +BankId: int
+    +Name: string
+    +Location: string
+}
+
+class Customer {
+  +Id: int
+  +Name: string
+  +Adress: string
+  +PhoneNo: int
+  +AcctNo: int
+  +GeneralInquiry()
+  +DepositMoney()
+  +WithdrawMoney()
+  +OpenAccount()
+  +CloseAccount()
+  +ApplyForLoan()
+  +RequestCard()
+}
+
+Bank "1" -- "1..*" Customer
+
+class Teller {
+    +Id: int
+    +Name: string
+    +CollectionMoney()
+    +OpenAccount()
+    +CloseAccount()
+    +LoanRequest()
+    +ProvideInfo()
+    +IssueCard()
+
+
+}
+
+Bank "1" -- "1..*" Teller
+Customer "1" -- "1..*" Teller
+
+class Account {
+    +id: int
+    +CustomerId: string
+}
+
+Customer "1" -- "1..*" Account
+
+class Loan {
+    +Id: int
+    +Type: string
+    +AccountId: int
+    +CustomerId: int
+
+
+}
+Customer "1" -- "1..*" Loan
+
+
+class Checking {
+    +Id: int
+    +CustomerId: int
+}
+
+Checking --|> Account
+class Saving {
+    +Id: int
+    +CustomerId: int
+}
+Saving --|> Account
+
+@enduml
